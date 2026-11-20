@@ -1,6 +1,7 @@
 local nvimtreeapi = require("nvim-tree.api")
 
 vim.o.relativenumber = true
+vim.o.number = true
 
 -- scroll offset
 vim.o.so = 10
@@ -43,7 +44,6 @@ vim.keymap.set("i", "<A-k>", "<Esc>:m .-2<CR>==gi", { silent = true })
 vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { silent = true })
 vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { silent = true })
 
-vim.keymap.set('n', 'gD', function() vim.lsp.buf.definition() end)
 vim.keymap.set('n', '<F2>', function() vim.lsp.buf.rename() end)
 
 vim.keymap.set('n', '<Leader>tn', ":tabnew<CR>", { silent = true })
@@ -54,3 +54,4 @@ vim.keymap.set('n', '-', function()
 		find_file = true
 	})
 end)
+

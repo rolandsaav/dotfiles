@@ -6,7 +6,7 @@ return {
 	},
 	{
 		"MeanderingProgrammer/treesitter-modules.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-treesitter/nvim-treesitter-textobjects" },
 		config = function()
 			require("treesitter-modules").setup {
 				incremental_selection = {
@@ -29,5 +29,16 @@ return {
 				}
 			}
 		end
+	},
+	-- lazy.nvim specification
+	{
+		"nvim-treesitter/nvim-treesitter-textobjects",
+		branch = "main",
+		init = function()
+			vim.g.no_plugin_maps = true
+		end,
+		config = function()
+			-- put your config here
+		end,
 	}
 }

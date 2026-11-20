@@ -33,9 +33,10 @@ return {
 	{
 		'windwp/nvim-autopairs',
 		event = "InsertEnter",
-		config = true
-		-- use opts = {} for passing setup options
-		-- this is equivalent to setup({}) function
+		opts = {
+			disable_filetype = { "TelescopePrompt", "snacks_picker_input", "guihua", "guihua_rust" },
+			disable_in_macro = true,
+		},
 	},
 	{
 		"hrsh7th/nvim-cmp",
@@ -43,6 +44,14 @@ return {
 			local cmp = require("cmp")
 			local cmp_autopairs = require('nvim-autopairs.completion.cmp')
 			cmp.setup({
+				enabled = function()
+					-- Disable cmp in prompt buffers (like snacks picker, telescope, etc.)
+					local buftype = vim.api.nvim_get_option_value("buftype", { buf = 0 })
+					if buftype == "prompt" then
+						return false
+					end
+					return true
+				end,
 				snippet = {
 					expand = function(args)
 						require('luasnip').lsp_expand(args.body)
