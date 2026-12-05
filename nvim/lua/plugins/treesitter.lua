@@ -1,14 +1,16 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "master",
 		build = ":TSUpdate",
-		branch = "main",
-	},
-	{
-		"MeanderingProgrammer/treesitter-modules.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-treesitter/nvim-treesitter-textobjects" },
 		config = function()
-			require("treesitter-modules").setup {
+			require("nvim-treesitter.configs").setup({
+				ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline" },
+				auto_install = true,
+				highlight = {
+					enable = true,
+					additional_vim_regex_highlighting = false,
+				},
 				incremental_selection = {
 					enable = true,
 					keymaps = {
@@ -18,27 +20,14 @@ return {
 						node_decremental = "<A-i>",
 					},
 				},
-				highlight = {
-					enable = true,
-					disable = false,
-					-- setting this to true will run `:h syntax` and tree-sitter at the same time
-					-- set this to `true` if you depend on 'syntax' being enabled
-					-- using this option may slow down your editor, and duplicate highlights
-					-- instead of `true` it can also be a list of languages
-					additional_vim_regex_highlighting = false,
-				}
-			}
-		end
+			})
+		end,
 	},
-	-- lazy.nvim specification
 	{
 		"nvim-treesitter/nvim-treesitter-textobjects",
-		branch = "main",
+		branch = "master",
 		init = function()
 			vim.g.no_plugin_maps = true
 		end,
-		config = function()
-			-- put your config here
-		end,
-	}
+	},
 }

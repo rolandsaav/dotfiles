@@ -1,7 +1,10 @@
 local nvimtreeapi = require("nvim-tree.api")
 
-vim.o.relativenumber = true
-vim.o.number = true
+vim.o.relativenumber = false
+vim.o.number = false
+
+-- hide command line row until typing a command
+vim.opt.cmdheight = 0
 
 -- scroll offset
 vim.o.so = 10
@@ -48,6 +51,18 @@ vim.keymap.set('n', '<F2>', function() vim.lsp.buf.rename() end)
 
 vim.keymap.set('n', '<Leader>tn', ":tabnew<CR>", { silent = true })
 vim.keymap.set('n', '<Leader>tc', ":tabclose<CR>", { silent = true })
+
+-- toggle line numbers 
+vim.keymap.set('n', '<Leader>tt', function()
+	local is_on = vim.opt.number:get() or vim.opt.relativenumber:get()
+	if is_on then
+		vim.opt.number = false
+		vim.opt.relativenumber = false
+	else
+		vim.opt.number = true
+		vim.opt.relativenumber = true
+	end
+end, { desc = "toggle line numbers"})
 
 vim.keymap.set('n', '-', function()
 	nvimtreeapi.tree.toggle({
